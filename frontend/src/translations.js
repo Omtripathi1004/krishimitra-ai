@@ -225,7 +225,12 @@ export const translations = {
       kpiEt0: "REFERENCE ET0 RATE",
       directiveTitle: "CRITICAL AI DIRECTIVE",
       directiveSubtitle: "Autonomous agronomic assessment based on live soil & numerical weather modeling",
-      inspectMatrix: "Inspect Detailed Scientific Matrix →"
+      inspectMatrix: "Inspect Detailed Scientific Matrix →",
+      voiceBriefingBtn: "Listen to AI Voice Briefing",
+      voiceBriefingActive: "Speaking Dashboard Telemetry & Crop Intelligence...",
+      voiceBriefingPaused: "Voice Briefing Paused",
+      voiceBriefingTitle: "NovaVarsha Voice AI — Realtime Agronomic Audio Briefing",
+      voiceBriefingSubtitle: "Narrates live conditions, telemetry percentages, top 3 crop recommendations, and smart irrigation directives."
     },
 
     myFarm: {
@@ -486,7 +491,12 @@ export const translations = {
       kpiEt0: "दैनिक वाष्पीकरण दर (ET0)",
       directiveTitle: "महत्वपूर्ण AI कृषि निर्देश",
       directiveSubtitle: "मृदा नमी और मौसम विज्ञान मॉडल पर आधारित स्वायत्त कृषि सलाह",
-      inspectMatrix: "विस्तृत वैज्ञानिक विश्लेषण देखें →"
+      inspectMatrix: "विस्तृत वैज्ञानिक विश्लेषण देखें →",
+      voiceBriefingBtn: "सजीव AI ऑडियो सारांश सुनें",
+      voiceBriefingActive: "डैशबोर्ड की स्थिति और सिफ़ारिशें बोली जा रही हैं...",
+      voiceBriefingPaused: "ऑडियो सारांश रोका गया",
+      voiceBriefingTitle: "नोवावर्षा AI वॉयस ब्रीफिंग — सजीव कृषि ऑडियो सारांश",
+      voiceBriefingSubtitle: "समस्त खेत परिस्थितियां, प्रतिशत मेट्रिक्स, शीर्ष ३ फसल सिफ़ारिशें और स्मार्ट सिंचाई निर्देश का सजीव वाचन।"
     },
 
     myFarm: {

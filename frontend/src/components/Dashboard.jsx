@@ -25,9 +25,13 @@ import {
   Navigation as CompassIcon,
   Zap,
   Flame,
-  Award
+  Award,
+  Volume2,
+  VolumeX,
+  Radio
 } from "lucide-react";
 import { toHindiDigits, localizeTerm } from "../translations";
+import DashboardVoiceBriefing from "./DashboardVoiceBriefing";
 
 /* ── Animated number counter hook ── */
 function useCountUp(target, duration = 800) {
@@ -246,7 +250,7 @@ function ModuleTile({ title, eyebrow, icon: Icon, theme, stats, onNavigate, targ
 }
 
 /* ── AI Recommendation Banner (Vibrant Pink & Golden Theme) ── */
-function AIBanner({ recommendation, smartIrrigation, onNavigate, isHindi = false }) {
+function AIBanner({ recommendation, smartIrrigation, onNavigate, onListenAudio, isHindi = false }) {
   const [expanded, setExpanded] = useState(false);
 
   const irrData = smartIrrigation?.irrigation_data || smartIrrigation || {};
@@ -327,6 +331,16 @@ function AIBanner({ recommendation, smartIrrigation, onNavigate, isHindi = false
         </div>
 
         <div className="flex flex-row md:flex-col gap-2.5 shrink-0">
+          {onListenAudio && (
+            <button
+              onClick={onListenAudio}
+              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-green-700 hover:from-emerald-500 hover:to-green-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-lg border border-emerald-400/40 cursor-pointer transition-all"
+              title={isHindi ? "नोवावर्षा AI ऑडियो सारांश सुनें" : "Listen to NovaVarsha AI Audio Briefing"}
+            >
+              <Volume2 className="w-4 h-4 text-emerald-300 animate-pulse" />
+              <span>{isHindi ? "🔊 ऑडियो सारांश सुनें" : "🔊 Listen Audio"}</span>
+            </button>
+          )}
           <button
             onClick={() => onNavigate("smartIrrigation")}
             className="btn btn-primary text-xs py-2.5 px-4 shadow-lg flex items-center gap-2"
@@ -607,12 +621,16 @@ export default function Dashboard({
   recommendation,
   analytics,
   t,
+  language,
+  setLanguage,
+  isHindi: propIsHindi,
   onRunAiAnalysis,
   isAnalyzing,
   onNavigate
 }) {
+  const [isVoiceBriefingOpen, setIsVoiceBriefingOpen] = useState(false);
   const healthScore = analytics?.soil_health_score || 88;
-  const isHindi = Boolean(t?.liveTelemetry?.includes("सजीव"));
+  const isHindi = propIsHindi || language === "hi" || Boolean(t?.liveTelemetry?.includes("सजीव"));
   const num = (v) => (isHindi ? toHindiDigits(v) : String(v));
 
   // 6 Multi-Colored Distinct KPI Cards
@@ -812,6 +830,24 @@ export default function Dashboard({
             </div>
 
             <div className="flex flex-col gap-2">
+              {/* 🔊 NovaVarsha AI Speaking / Voice Briefing Button */}
+              <button
+                onClick={() => setIsVoiceBriefingOpen((prev) => !prev)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-lg cursor-pointer border ${
+                  isVoiceBriefingOpen
+                    ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-black border-emerald-300 font-extrabold shadow-[0_0_20px_rgba(16,185,129,0.5)]"
+                    : "bg-slate-900/90 text-emerald-300 border-emerald-500/50 hover:bg-emerald-950/70 hover:text-white"
+                }`}
+                title={isHindi ? "डैशबोर्ड का सजीव AI ऑडियो सारांश सुनें (नोवावर्षा AI)" : "Listen to Live Dashboard AI Audio Briefing (NovaVarsha AI)"}
+              >
+                <Volume2 className="w-4 h-4 text-emerald-300 animate-pulse shrink-0" />
+                <span>
+                  {isVoiceBriefingOpen
+                    ? (isHindi ? "ऑडियो कंसोल सक्रिय" : "Voice AI Active")
+                    : (t?.dashboard?.voiceBriefingBtn || (isHindi ? "सजीव AI ऑडियो सारांश" : "Listen to AI Voice Briefing"))}
+                </span>
+              </button>
+
               <button
                 onClick={onRunAiAnalysis}
                 disabled={isAnalyzing}
@@ -832,11 +868,26 @@ export default function Dashboard({
         </div>
       </div>
 
+      {/* ── NOVAVARSHA AI VOICE BRIEFING CONSOLE (BILINGUAL HINDI & ENGLISH) ── */}
+      <DashboardVoiceBriefing
+        farm={farm}
+        weather={weather}
+        smartIrrigation={smartIrrigation}
+        recommendation={recommendation}
+        analytics={analytics}
+        language={language}
+        setLanguage={setLanguage}
+        isHindi={isHindi}
+        isOpen={isVoiceBriefingOpen}
+        onClose={() => setIsVoiceBriefingOpen(false)}
+      />
+
       {/* ── AI RECOMMENDATION DIRECTIVE BANNER ── */}
       <AIBanner
         recommendation={recommendation}
         smartIrrigation={smartIrrigation}
         onNavigate={onNavigate}
+        onListenAudio={() => setIsVoiceBriefingOpen(true)}
         isHindi={isHindi}
       />
 

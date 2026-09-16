@@ -45,6 +45,7 @@ import {
 
 export default function App() {
   const [language, setLanguage] = useState("en");
+
   const [activeTab, setActiveTab] = useState("dashboard");
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -727,6 +728,7 @@ export default function App() {
               analytics={analytics}
               t={t}
               language={language}
+              setLanguage={setLanguage}
               isHindi={isHindi}
               onRunAiAnalysis={handleRunKillerDemoAnalysis}
               isAnalyzing={isAnalyzing}
